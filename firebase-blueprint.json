@@ -1,0 +1,362 @@
+
+{
+  "entities": {
+    "Obra": {
+      "title": "Obra",
+      "type": "object",
+      "description": "Representa uma obra ou projeto de construção.",
+      "properties": {
+        "id": { "type": "string", "description": "Identificador único da obra." },
+        "name": { "type": "string", "description": "Nome da obra." },
+        "description": { "type": "string", "description": "Descrição detalhada da obra." },
+        "startDate": { "type": "string", "format": "date-time", "description": "Data de início da obra." },
+        "endDate": { "type": "string", "format": "date-time", "description": "Data de término da obra." },
+        "status": { "type": "string", "description": "Status atual da obra (e.g., 'Planejamento', 'Em Andamento', 'Concluída')." },
+        "cliente": { "type": "string", "description": "Nome do cliente." },
+        "budget": { "type": "number", "description": "Orçamento total da obra." },
+        "members": {
+          "type": "object",
+          "description": "Mapa de membros com seus papéis (e.g., 'owner', 'editor', 'viewer')."
+        },
+        "condicaoPagamento": { "type": "string", "description": "Condições de pagamento acordadas para a obra." },
+        "detalhesFaturamento": { "type": "string", "description": "Detalhes adicionais de faturamento, como notas fiscais e datas." }
+      },
+      "required": ["id", "name", "startDate", "endDate", "status", "cliente", "budget", "condicaoPagamento", "detalhesFaturamento"]
+    },
+    "Atividade": {
+      "title": "Atividade",
+      "type": "object",
+      "description": "Representa uma tarefa ou atividade dentro de uma obra.",
+      "properties": {
+        "id": { "type": "string", "description": "Identificador único da atividade." },
+        "obraId": { "type": "string", "description": "ID da obra à qual a atividade pertence." },
+        "name": { "type": "string", "description": "Nome da atividade." },
+        "description": { "type": "string", "description": "Descrição da atividade." },
+        "status": { "type": "string", "enum": ["A Fazer", "Em Andamento", "Concluída"], "description": "Status da atividade." },
+        "startDate": { "type": "string", "format": "date", "description": "Data de início da atividade." },
+        "endDate": { "type": "string", "format": "date", "description": "Data de conclusão da atividade." }
+      },
+      "required": ["id", "obraId", "name", "status"]
+    },
+    "Pessoa": {
+      "title": "Pessoa",
+      "description": "Representa uma pessoa ou entidade que pode ser um cliente, fornecedor ou funcionário.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "name": { "type": "string" },
+        "razaoSocial": { "type": "string", "description": "Razão Social da empresa, se aplicável." },
+        "ie": { "type": "string", "description": "Inscrição Estadual, se aplicável." },
+        "im": { "type": "string", "description": "Inscrição Municipal, se aplicável." },
+        "cnae": { "type": "string", "description": "CNAE (Classificação Nacional de Atividades Econômicas), se aplicável." },
+        "isCliente": { "type": "boolean" },
+        "isFornecedor": { "type": "boolean" },
+        "isFuncionario": { "type": "boolean" },
+        "email": { "type": "string", "format": "email" },
+        "phone": { "type": "string" },
+        "cpfCnpj": { "type": "string" },
+        "tipoPessoa": { "type": "string", "enum": ["pessoa_juridica", "pessoa_fisica"] },
+        "dataNascFundacao": { "type": "string", "format": "date" },
+        "genero": { "type": "string" },
+        "cep": { "type": "string" },
+        "logradouro": { "type": "string" },
+        "numero": { "type": "string" },
+        "complemento": { "type": "string" },
+        "bairro": { "type": "string" },
+        "cidade": { "type": "string" },
+        "uf": { "type": "string" },
+        "site": { "type": "string", "format": "uri" },
+        "observacoes": { "type": "string" },
+        "status": { "type": "string", "enum": ["Ativo", "Inativo"] },
+        "role": { "type": "string" },
+        "admissionDate": { "type": "string", "format": "date" },
+        "dismissalDate": { "type": "string", "format": "date", "description": "Data de demissão do funcionário." },
+        "jornadaId": { "type": "string", "description": "ID da jornada de trabalho associada." },
+        "salario": { "type": "number", "description": "Salário mensal do funcionário." },
+        "condicaoPagamentoPadrao": {
+          "type": "string",
+          "description": "Condição de pagamento padrão para o cliente."
+        },
+        "detalhesFaturamentoPadrao": {
+          "type": "string",
+          "description": "Detalhes de faturamento padrão para o cliente."
+        }
+      },
+      "required": ["isCliente", "isFornecedor", "isFuncionario"]
+    },
+    "Categoria": {
+      "title": "Categoria",
+      "type": "object",
+      "description": "Representa uma categoria para transações financeiras.",
+      "properties": {
+        "id": { "type": "string", "description": "Identificador único da categoria." },
+        "name": { "type": "string", "description": "Nome da categoria." },
+        "type": { "type": "string", "enum": ["receita", "despesa"], "description": "Tipo da categoria." },
+        "color": { "type": "string", "description": "Cor em hexadecimal para identificar a categoria." },
+        "icon": { "type": "string", "description": "Nome do ícone de lucide-react." },
+        "costType": { "type": "string", "enum": ["fixo", "variavel"], "description": "Classifica a despesa como custo Fixo ou Variável." }
+      },
+      "required": ["id", "name", "type"]
+    },
+    "Transacao": {
+      "title": "Transacao",
+      "type": "object",
+      "description": "Representa uma transação financeira (receita ou despesa).",
+      "properties": {
+        "id": { "type": "string", "description": "Identificador único da transação." },
+        "obraId": { "type": "string", "description": "ID da obra associada." },
+        "type": { "type": "string", "enum": ["revenue", "expense"], "description": "Tipo da transação." },
+        "amount": { "type": "number", "description": "Valor da transação." },
+        "date": { "type": "string", "format": "date-time", "description": "Data da transação." },
+        "description": { "type": "string", "description": "Descrição da transação." },
+        "categoryId": { "type": "string", "description": "ID da categoria associada." },
+        "formaDePagamento": { "type": "string", "description": "Forma de pagamento da transação." },
+        "numeroParcelas": { "type": "number", "description": "Número de parcelas da transação." },
+        "costType": { "type": "string", "enum": ["fixo", "variavel"], "description": "Tipo de custo da transação (Fixo ou Variável)." }
+      },
+      "required": ["id", "type", "amount", "date", "description"]
+    },
+    "CentroDeCusto": {
+      "title": "CentroDeCusto",
+      "type": "object",
+      "description": "Representa um centro de custo.",
+      "properties": {
+        "id": { "type": "string" },
+        "name": { "type": "string" }
+      },
+      "required": ["id", "name"]
+    },
+    "Insumo": {
+      "title": "Insumo",
+      "type": "object",
+      "description": "Representa um insumo ou material de construção.",
+      "properties": {
+        "id": { "type": "string" },
+        "name": { "type": "string", "description": "Nome do insumo." },
+        "code": { "type": "string", "description": "Código do insumo." },
+        "category": { "type": "string", "description": "Categoria do insumo." },
+        "unit": { "type": "string", "description": "Unidade de medida (e.g., 'm²', 'kg', 'un')." },
+        "referencePrice": { "type": "number", "description": "Preço de referência do insumo." },
+        "status": { "type": "string", "enum": ["Ativo", "Inativo"], "description": "Status do insumo." }
+      },
+      "required": ["id", "name", "code", "unit"]
+    },
+    "Servico": {
+      "title": "Serviço",
+      "type": "object",
+      "description": "Representa um serviço que pode ser contratado.",
+      "properties": {
+        "id": { "type": "string" },
+        "name": { "type": "string" },
+        "description": { "type": "string" },
+        "unit": { "type": "string" },
+        "price": { "type": "number" }
+      },
+      "required": ["id", "name", "unit", "price"]
+    },
+    "Ponto": {
+      "title": "Ponto",
+      "description": "Representa um registro de ponto de um funcionário.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "funcionarioId": { "type": "string" },
+        "date": { "type": "string", "format": "date" },
+        "entrada": { "type": "string" },
+        "saidaAlmoco": { "type": "string" },
+        "retornoAlmoco": { "type": "string" },
+        "saida": { "type": "string" },
+        "horasTrabalhadas": { "type": "number" },
+        "observacoes": { "type": "string" }
+      },
+      "required": ["id", "funcionarioId", "date", "entrada", "saida"]
+    },
+    "CondicaoDePagamento": {
+      "title": "Condição de Pagamento",
+      "type": "object",
+      "description": "Condições de pagamento para transações.",
+      "properties": {
+        "id": { "type": "string" },
+        "name": { "type": "string" },
+        "description": { "type": "string" }
+      },
+      "required": ["id", "name"]
+    },
+    "ContaBancaria": {
+      "title": "Conta Bancária",
+      "type": "object",
+      "description": "Conta bancária da empresa.",
+      "properties": {
+        "id": { "type": "string" },
+        "name": { "type": "string" },
+        "bank": { "type": "string" },
+        "agency": { "type": "string" },
+        "accountNumber": { "type": "string" }
+      },
+      "required": ["id", "name", "bank", "accountNumber"]
+    },
+    "FormaDePagamento": {
+      "title": "Forma de Pagamento",
+      "type": "object",
+      "description": "Formas de pagamento aceitas.",
+      "properties": {
+        "id": { "type": "string" },
+        "name": { "type": "string" }
+      },
+      "required": ["id", "name"]
+    },
+    "TipoDeCadastro": {
+      "title": "Tipo de Cadastro",
+      "type": "object",
+      "description": "Representa um tipo de cadastro customizado pelo usuário.",
+      "properties": {
+        "id": { "type": "string" },
+        "name": { "type": "string" },
+        "description": { "type": "string" }
+      },
+      "required": ["id", "name"]
+    },
+    "JornadaDeTrabalho": {
+      "title": "Jornada de Trabalho",
+      "description": "Representa um modelo de jornada de trabalho para funcionários.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "name": { "type": "string", "description": "Nome da jornada (e.g., 'Comercial 8h-18h')." },
+        "entrada": { "type": "string", "description": "Horário de entrada padrão (HH:mm)." },
+        "saidaAlmoco": { "type": "string", "description": "Horário de saída para almoço (HH:mm)." },
+        "retornoAlmoco": { "type": "string", "description": "Horário de retorno do almoço (HH:mm)." },
+        "saida": { "type": "string", "description": "Horário de saída padrão (HH:mm)." },
+        "diasDeTrabalho": {
+          "type": "array",
+          "items": { "type": "number" },
+          "description": "Dias da semana de trabalho (0=Domingo, 1=Segunda, etc.)"
+        }
+      },
+      "required": ["id", "name", "entrada", "saida"]
+    },
+    "Avaliacao": {
+      "title": "Avaliação de Desempenho",
+      "description": "Representa uma avaliação de desempenho de um funcionário.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "funcionarioId": { "type": "string", "description": "ID do funcionário avaliado." },
+        "avaliadorName": { "type": "string", "description": "Nome de quem realizou a avaliação." },
+        "title": { "type": "string", "description": "Título da avaliação (e.g., 'Avaliação Semestral 2024/2')." },
+        "date": { "type": "string", "format": "date", "description": "Data da avaliação." },
+        "comunicacao": { "type": "number", "description": "Nota para comunicação (1-5)." },
+        "proatividade": { "type": "number", "description": "Nota para proatividade (1-5)." },
+        "trabalhoEmEquipe": { "type": "number", "description": "Nota para trabalho em equipe (1-5)." },
+        "qualidadeEntrega": { "type": "number", "description": "Nota para qualidade da entrega (1-5)." },
+        "pontualidade": { "type": "number", "description": "Nota para pontualidade e assiduidade (1-5)." },
+        "pontosFortes": { "type": "string", "description": "Descrição dos pontos fortes." },
+        "pontosAMelhorar": { "type": "string", "description": "Descrição dos pontos a melhorar." },
+        "feedback": { "type": "string", "description": "Feedback geral ou plano de ação." }
+      },
+      "required": ["id", "funcionarioId", "avaliadorName", "title", "date"]
+    },
+    "ComposicaoDeServico": {
+      "title": "Composição de Serviço",
+      "description": "Representa uma composição de custos para um serviço, detalhando insumos e mão de obra.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "code": { "type": "string", "description": "Código da composição (e.g., SINAPI)." },
+        "description": { "type": "string", "description": "Descrição do serviço da composição." },
+        "unit": { "type": "string", "description": "Unidade de medida do serviço." },
+        "totalCost": { "type": "number", "description": "Custo total da composição por unidade." }
+      },
+      "required": ["id", "code", "description", "unit", "totalCost"]
+    },
+    "Empresa": {
+      "title": "Empresa",
+      "description": "Representa os dados da empresa do usuário.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "codigo": { "type": "string" },
+        "tipoEmpresa": { "type": "string", "enum": ["matriz", "filial"] },
+        "crt": { "type": "string", "enum": ["simples_nacional", "simples_nacional_excesso", "regime_normal"] },
+        "cnpj": { "type": "string" },
+        "ie": { "type": "string" },
+        "im": { "type": "string" },
+        "nomeFantasia": { "type": "string" },
+        "razaoSocial": { "type": "string" },
+        "cnae": { "type": "string" },
+        "ieSt": { "type": "string" },
+        "cep": { "type": "string" },
+        "endereco": { "type": "string" },
+        "numero": { "type": "string" },
+        "complemento": { "type": "string" },
+        "bairro": { "type": "string" },
+        "cidade": { "type": "string" },
+        "uf": { "type": "string" },
+        "responsavel": { "type": "string" },
+        "email": { "type": "string", "format": "email" },
+        "telefone": { "type": "string" },
+        "fax": { "type": "string" },
+        "crtIssqn": { "type": "string" },
+        "usarImagemFundo": { "type": "boolean" },
+        "imagemFundoUrl": { "type": "string", "format": "uri" },
+        "logoUrl": { "type": "string", "format": "uri", "description": "URL do logotipo oficial da empresa." }
+      },
+      "required": ["id", "nomeFantasia", "razaoSocial", "cnpj"]
+    },
+    "SimplesNacionalAnexo": {
+      "title": "Anexo do Simples Nacional",
+      "description": "Representa um anexo completo da tabela do Simples Nacional, com suas faixas de tributação.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "name": { "type": "string", "description": "O nome do anexo (ex: 'Anexo I - Comércio')." },
+        "slug": { "type": "string", "description": "Um identificador único para o anexo (ex: 'anexo1')." },
+        "faixas": {
+          "type": "array",
+          "description": "Lista das faixas de tributação do anexo.",
+          "items": {
+            "type": "object",
+            "properties": {
+              "faixa": { "type": "string", "description": "O número da faixa (ex: '1ª')." },
+              "receita": { "type": "string", "description": "A faixa de receita bruta em 12 meses." },
+              "aliquota": { "type": "string", "description": "A alíquota correspondente." },
+              "aDeduzir": { "type": "string", "description": "O valor a deduzir." }
+            }
+          }
+        }
+      },
+      "required": ["id", "name", "slug", "faixas"]
+    }
+  },
+  "auth": {
+    "providers": ["password", "anonymous"]
+  },
+  "firestore": {
+    "structure": [
+      { "path": "/budgets/{budgetId}", "definition": { "description": "Armazena os orçamentos das obras." } },
+      { "path": "/db_atividades/{atividadeId}", "definition": { "schema": { "$ref": "#/entities/Atividade" }, "description": "Atividades ou tarefas de todas as obras." } },
+      { "path": "/db_categorias/{categoriaId}", "definition": { "schema": { "$ref": "#/entities/Categoria" }, "description": "Categorias para transações financeiras." } },
+      { "path": "/db_centrodecusto/{centroDeCustoId}", "definition": { "schema": { "$ref": "#/entities/CentroDeCusto" }, "description": "Centros de custo da empresa." } },
+      { "path": "/db_composicoes/{composicaoId}", "definition": { "schema": { "$ref": "#/entities/ComposicaoDeServico" }, "description": "Composições de serviços e seus custos." } },
+      { "path": "/db_condicoes/{condicaoId}", "definition": { "schema": { "$ref": "#/entities/CondicaoDePagamento" }, "description": "Condições de pagamento." } },
+      { "path": "/db_contas/{contaId}", "definition": { "schema": { "$ref": "#/entities/ContaBancaria" }, "description": "Contas bancárias ou financeiras." } },
+      { "path": "/db_formas/{formaId}", "definition": { "schema": { "$ref": "#/entities/FormaDePagamento" }, "description": "Formas de pagamento." } },
+      { "path": "/db_insumos/{insumoId}", "definition": { "schema": { "$ref": "#/entities/Insumo" }, "description": "Insumos e materiais de construção." } },
+      { "path": "/db_jornadas_trabalho/{jornadaId}", "definition": { "schema": { "$ref": "#/entities/JornadaDeTrabalho" }, "description": "Modelos de jornadas de trabalho para funcionários." } },
+      { "path": "/db_obras/{obraId}", "definition": { "schema": { "$ref": "#/entities/Obra" }, "description": "Obras e projetos de construção." } },
+      { "path": "/db_ponto/{pontoId}", "definition": { "schema": { "$ref": "#/entities/Ponto" }, "description": "Registros de ponto dos funcionários." } },
+      { "path": "/db_servicos/{servicoId}", "definition": { "schema": { "$ref": "#/entities/Servico" }, "description": "Serviços oferecidos ou contratados." } },
+      { "path": "/db_transactions/{transactionId}", "definition": { "schema": { "$ref": "#/entities/Transacao" }, "description": "Todas as transações financeiras (receitas e despesas)." } },
+      { "path": "/db_pessoas/{pessoaId}", "definition": { "schema": { "$ref": "#/entities/Pessoa" }, "description": "Pessoas ou entidades (clientes, fornecedores, funcionários)." } },
+      { "path": "/importGroups/{importGroupId}", "definition": { "description": "Grupos de importação de dados." } },
+      { "path": "/importJobs/{importJobId}", "definition": { "description": "Jobs de importação de dados." } },
+      { "path": "/test_logs/{logId}", "definition": { "description": "Logs de teste." } },
+      { "path": "/versions/{versionId}", "definition": { "description": "Controle de versão do esquema ou dados." } },
+      { "path": "/db_tipos_cadastro/{tipoId}", "definition": { "schema": { "$ref": "#/entities/TipoDeCadastro" }, "description": "Tipos de cadastro customizados." } },
+      { "path": "/db_avaliacoes/{avaliacaoId}", "definition": { "schema": { "$ref": "#/entities/Avaliacao" }, "description": "Armazena as avaliações de desempenho dos funcionários." } },
+      { "path": "/db_empresa/{empresaId}", "definition": { "schema": { "$ref": "#/entities/Empresa" }, "description": "Dados da empresa do usuário." } },
+      { "path": "/db_simples_nacional/{anexoId}", "definition": { "schema": { "$ref": "#/entities/SimplesNacionalAnexo" }, "description": "Armazena os anexos e faixas do Simples Nacional." } }
+    ],
+    "reasoning": "A segurança foi migrada para um modelo de Controle de Acesso Baseado em Papéis (RBAC) utilizando Custom Claims. As permissões são definidas com base nos papéis 'engenheiro', 'contador' e 'administrador', com um acesso mais amplo para 'desenvolvedor' em ambientes de não produção."
+  }
+}

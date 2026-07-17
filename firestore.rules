@@ -1,0 +1,207 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    function isAuthenticated() {
+      return request.auth != null;
+    }
+
+    // --- Schema Validation Functions ---
+    function validateObra(data) {
+      return data.name is string
+        && data.budget is number
+        && data.cliente is string
+        && data.status is string
+        && data.condicaoPagamento is string
+        && data.detalhesFaturamento is string;
+    }
+
+    function validateAtividade(data) {
+      return data.name is string
+        && data.obraId is string
+        && data.status is string;
+    }
+
+    function validatePessoa(data) {
+      return data.isCliente is bool
+        && data.isFornecedor is bool
+        && data.isFuncionario is bool;
+    }
+
+    function validateCategoria(data) {
+      return data.name is string
+        && (data.type == 'receita' || data.type == 'despesa');
+    }
+
+    function validateTransacao(data) {
+      let type = data.type.lower();
+      return (type == 'revenue' || type == 'expense')
+        && (data.amount is number || data.value is number)
+        && data.description is string;
+    }
+
+    function validateCentroDeCusto(data) { return data.name is string; }
+    function validateComposicao(data) { return data.code is string && data.description is string && data.unit is string && data.totalCost is number; }
+    function validateCondicaoPagamento(data) { return data.name is string; }
+    function validateContaBancaria(data) { return data.name is string && data.bank is string && data.accountNumber is string; }
+    function validateFormaPagamento(data) { return data.name is string; }
+
+    function validateInsumo(data) {
+      return data.name is string
+        && data.unit is string;
+    }
+    
+    function validateJornada(data) {
+      return data.name is string 
+        && data.entrada is string 
+        && data.saida is string;
+    }
+    
+    function validatePonto(data) {
+        return data.funcionarioId is string
+            && data.date is string
+            && data.entrada is string
+            && data.saida is string;
+    }
+    
+    function validateServico(data) {
+        return data.name is string
+            && data.unit is string
+            && data.price is number;
+    }
+    
+    function validateTipoCadastro(data) { return data.name is string; }
+
+    function validateAvaliacao(data) {
+        return data.funcionarioId is string
+            && data.avaliadorName is string
+            && data.title is string
+            && data.date is string;
+    }
+
+    function validateEmpresa(data) {
+      return data.nomeFantasia is string
+        && data.razaoSocial is string
+        && data.cnpj is string;
+    }
+
+    function validateSimplesNacionalAnexo(data) {
+      return data.name is string
+        && data.slug is string
+        && data.faixas is list;
+    }
+
+    // --- Collection Rules ---
+    match /db_obras/{obraId} {
+      allow read: if isAuthenticated();
+      allow create, update: if isAuthenticated() && validateObra(request.resource.data);
+      allow delete: if isAuthenticated();
+    }
+
+    match /db_atividades/{atividadeId} {
+      allow read: if isAuthenticated();
+      allow create, update: if isAuthenticated() && validateAtividade(request.resource.data);
+      allow delete: if isAuthenticated();
+    }
+
+    match /db_pessoas/{pessoaId} {
+      allow read: if isAuthenticated();
+      allow create, update: if isAuthenticated() && validatePessoa(request.resource.data);
+      allow delete: if isAuthenticated();
+    }
+
+    match /db_categorias/{categoriaId} {
+      allow read: if isAuthenticated();
+      allow create, update: if isAuthenticated() && validateCategoria(request.resource.data);
+      allow delete: if isAuthenticated();
+    }
+
+    match /db_transactions/{transactionId} {
+      allow read: if isAuthenticated();
+      allow create, update: if isAuthenticated() && validateTransacao(request.resource.data);
+      allow delete: if isAuthenticated();
+    }
+
+    match /db_insumos/{insumoId} {
+      allow read: if isAuthenticated();
+      allow create, update: if isAuthenticated() && validateInsumo(request.resource.data);
+      allow delete: if isAuthenticated();
+    }
+    
+    match /db_jornadas_trabalho/{jornadaId} {
+      allow read: if isAuthenticated();
+      allow create, update: if isAuthenticated() && validateJornada(request.resource.data);
+      allow delete: if isAuthenticated();
+    }
+    
+    match /db_avaliacoes/{avaliacaoId} {
+      allow read: if isAuthenticated();
+      allow create, update: if isAuthenticated() && validateAvaliacao(request.resource.data);
+      allow delete: if isAuthenticated();
+    }
+    
+    match /db_centrodecusto/{id} {
+        allow read: if isAuthenticated();
+        allow create, update: if isAuthenticated() && validateCentroDeCusto(request.resource.data);
+        allow delete: if isAuthenticated();
+    }
+    match /db_composicoes/{id} {
+        allow read: if isAuthenticated();
+        allow create, update: if isAuthenticated() && validateComposicao(request.resource.data);
+        allow delete: if isAuthenticated();
+    }
+    match /db_condicoes/{id} {
+        allow read: if isAuthenticated();
+        allow create, update: if isAuthenticated() && validateCondicaoPagamento(request.resource.data);
+        allow delete: if isAuthenticated();
+    }
+    match /db_contas/{id} {
+        allow read: if isAuthenticated();
+        allow create, update: if isAuthenticated() && validateContaBancaria(request.resource.data);
+        allow delete: if isAuthenticated();
+    }
+    match /db_formas/{id} {
+        allow read: if isAuthenticated();
+        allow create, update: if isAuthenticated() && validateFormaPagamento(request.resource.data);
+        allow delete: if isAuthenticated();
+    }
+    match /db_ponto/{id} {
+        allow read: if isAuthenticated();
+        allow create, update: if isAuthenticated() && validatePonto(request.resource.data);
+        allow delete: if isAuthenticated();
+    }
+    match /db_servicos/{id} {
+        allow read: if isAuthenticated();
+        allow create, update: if isAuthenticated() && validateServico(request.resource.data);
+        allow delete: if isAuthenticated();
+    }
+    match /db_tipos_cadastro/{id} {
+        allow read: if isAuthenticated();
+        allow create, update: if isAuthenticated() && validateTipoCadastro(request.resource.data);
+        allow delete: if isAuthenticated();
+    }
+    match /db_empresa/{empresaId} {
+      allow read: if isAuthenticated();
+      allow create, update: if isAuthenticated() && validateEmpresa(request.resource.data);
+      allow delete: if false;
+    }
+    match /db_simples_nacional/{anexoId} {
+        allow read: if isAuthenticated();
+        allow write: if isAuthenticated();
+    }
+
+    // Rules for collections without a defined schema, kept more open for now.
+    match /budgets/{id} { allow read, write: if isAuthenticated(); }
+    match /importGroups/{id} { allow read, write: if isAuthenticated(); }
+    match /importJobs/{id} { allow read, write: if isAuthenticated(); }
+    match /test_logs/{id} { allow read, write: if isAuthenticated(); }
+    match /versions/{id} { allow read, write: if isAuthenticated(); }
+    
+    // Fallback to ensure nothing is left open by mistake.
+    // Collections not explicitly matched above will be denied.
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}

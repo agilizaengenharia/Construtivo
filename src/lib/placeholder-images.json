@@ -1,0 +1,34 @@
+{
+  "placeholderImages": [
+    {
+      "id": "project-card-1",
+      "description": "A modern building under construction",
+      "imageUrl": "https://images.unsplash.com/photo-1551711974-faf378be34b2?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwzfHxjb25zdHJ1Y3Rpb24lMjBidWlsZGluZ3xlbnwwfHx8fDE3Njg1NzY5NDN8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "construction building"
+    },
+    {
+      "id": "project-card-2",
+      "description": "Interior renovation of a house",
+      "imageUrl": "https://images.unsplash.com/photo-1768321903661-87da7d2962b0?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxMHx8aW50ZXJpb3IlMjByZW5vdmF0aW9ufGVufDB8fHx8MTc2ODUyODgxNnww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "interior renovation"
+    },
+    {
+      "id": "project-card-3",
+      "description": "Blueprint and hard hat on a table",
+      "imageUrl": "https://images.unsplash.com/photo-1721244654346-9be0c0129e36?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxMHx8YXJjaGl0ZWN0dXJlJTIwYmx1ZXByaW50fGVufDB8fHx8MTc2ODUwMzk5Mnww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "architecture blueprint"
+    },
+    {
+      "id": "user-avatar-1",
+      "description": "Avatar for a male user",
+      "imageUrl": "https://images.unsplash.com/photo-1624395213043-fa2e123b2656?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw4fHxtYW4lMjBwb3J0cmFpdHxlbnwwfHx8fDE3Njg1NzI1MTV8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "man portrait"
+    },
+    {
+      "id": "dashboard-overview",
+      "description": "Overview of a construction project with charts",
+      "imageUrl": "https://images.unsplash.com/photo-1642422007973-df42f1dfc71c?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw0fHxjb25zdHJ1Y3Rpb24lMjBkYXNoYm9hcmR8ZW58MHx8fHwxNzY4NTc2OTQzfDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "construction dashboard"
+    }
+  ]
+}
